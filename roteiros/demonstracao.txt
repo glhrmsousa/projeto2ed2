@@ -1,0 +1,36 @@
+# Demonstracao de cerca de 50 segundos. Uso:
+#   build/player arquivo.dat raizABM.dat --roteiro roteiros/demonstracao.txt
+
+# reproducao normal, com a fita do tempo e a contagem
+8.0 tecla h
+12.0 tecla h
+
+# busca original, tabela de dispersao e folhas + threads
+12.5 tecla 1
+18.0 tecla 2
+23.0 tecla 3
+
+# sentido inverso e velocidade
+25.0 tecla R
+28.0 tecla Up
+30.0 tecla Down
+30.2 tecla R
+
+# outras linhas da fita e salto pela propria fita
+31.0 clique 0.35 0.40
+33.0 clique 0.35 0.58
+35.0 clique 0.35 0.508
+36.0 clique 0.35 0.85
+37.0 clique 0.35 0.72
+
+# filtros: cinza, negativo, bordas, movimento
+39.0 tecla F
+40.5 tecla F
+42.0 tecla F
+45.0 tecla F
+48.0 tecla F
+
+# so o video
+49.0 tecla X
+49.2 tecla T
+52.0 sair
