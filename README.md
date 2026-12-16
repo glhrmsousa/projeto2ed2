@@ -48,6 +48,10 @@ Os arquivos da árvore são abertos somente para leitura.
 | Home End | primeiro e último quadro |
 | F11, H, Q | tela cheia, ajuda, sair |
 
+Os botões da barra inferior fazem o mesmo com o mouse: pausa, sentido,
+velocidade (o do meio volta a 1x), modo de leitura, filtro, fita, raio-X e
+ajuda.
+
 ## Como funciona
 
 **Chaves.** Um quadro ocupa exatamente 12.150 blocos, então
@@ -102,5 +106,5 @@ poucos veículos para avaliar o acerto.
 | `src/fonte.c` | montagem dos quadros e leitura antecipada |
 | `src/fita.c`, `src/contagem.c` | fita do tempo e contagem de veículos |
 | `src/raiox.c`, `src/filtros.c` | caminho na árvore e filtros de imagem |
-| `src/player.c`, `src/texto.c`, `src/roteiro.c` | interface e demonstração |
+| `src/player.c`, `src/texto.c`, `src/formas.c`, `src/roteiro.c` | interface e demonstração |
 | `testes/` | testes automáticos |

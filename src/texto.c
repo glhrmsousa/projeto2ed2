@@ -67,9 +67,9 @@ static int glifo(int codigo)
 int texto_largura(const char *utf8)
 {
     int n = 0;
-    for (const unsigned char *p = (const unsigned char *)utf8; *p; n++)
-        proximo_codigo(&p);
-    return n * GLIFO_L;
+    for (const unsigned char *p = (const unsigned char *)utf8; *p;)
+        n += glifo_larguras[glifo(proximo_codigo(&p))];
+    return n;
 }
 
 int texto_altura(void)
@@ -89,9 +89,10 @@ void texto(SDL_Renderer *r, int x, int y, SDL_Color cor,
     SDL_SetTextureColorMod(atlas, cor.r, cor.g, cor.b);
     SDL_SetTextureAlphaMod(atlas, cor.a);
     for (const unsigned char *p = (const unsigned char *)linha; *p;) {
-        SDL_Rect de = {glifo(proximo_codigo(&p)) * GLIFO_L, 0, GLIFO_L, GLIFO_A};
-        SDL_Rect para = {x, y, GLIFO_L, GLIFO_A};
+        int g = glifo(proximo_codigo(&p));
+        SDL_Rect de = {g * GLIFO_L, 0, GLIFO_L, GLIFO_A};
+        SDL_Rect para = {x - 1, y, GLIFO_L, GLIFO_A}; /* 1 pixel de folga */
         SDL_RenderCopy(r, atlas, &de, &para);
-        x += GLIFO_L;
+        x += glifo_larguras[g];
     }
 }

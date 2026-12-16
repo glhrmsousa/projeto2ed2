@@ -6,7 +6,7 @@ BMAIS = src/bmais/bmais.c src/bmais/pilha.c
 BASE = src/leitor.c $(BMAIS)
 CABECALHOS = $(wildcard src/*.h src/bmais/*.h)
 
-PLAYER = $(addprefix src/,player.c fita.c contagem.c filtros.c raiox.c fonte.c cache.c texto.c roteiro.c)
+PLAYER = $(addprefix src/,player.c fita.c contagem.c filtros.c raiox.c fonte.c cache.c texto.c formas.c roteiro.c)
 
 all: $(B)/recuperar $(B)/player
 

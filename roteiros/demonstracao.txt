@@ -19,7 +19,7 @@
 # outras linhas da fita e salto pela propria fita
 31.0 clique 0.35 0.40
 33.0 clique 0.35 0.58
-35.0 clique 0.35 0.508
+35.0 clique 0.35 0.4958
 36.0 clique 0.35 0.85
 37.0 clique 0.35 0.72
 
