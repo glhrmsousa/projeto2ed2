@@ -35,7 +35,7 @@ Os arquivos da árvore são abertos somente para leitura.
 
 | Tecla | Ação |
 |---|---|
-| Espaço | pausa e continua |
+| Espaço | pausa e continua; no fim do vídeo, recomeça |
 | ← → | volta ou avança 1 segundo |
 | , . | quadro anterior ou seguinte |
 | ↑ ↓ | velocidade, de 0,1x a 4x |

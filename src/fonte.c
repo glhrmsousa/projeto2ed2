@@ -74,7 +74,7 @@ static Vaga *vaga_do_quadro(Fonte *f, int quadro)
     return NULL;
 }
 
-/* O video e circular: depois do ultimo quadro vem o primeiro. */
+/* Da a volta no fim: deixa pronto o comeco, para o video recomecar logo. */
 static int quadro_da_janela(const Fonte *f, int i)
 {
     long q = (f->posicao + (long)i * f->passo) % f->total_quadros;

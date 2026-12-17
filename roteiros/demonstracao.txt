@@ -3,14 +3,19 @@
 
 # reproducao normal, com a fita do tempo e a contagem
 8.0 tecla h
+
+# o video acaba e para aos 10 s; Espaco recomeca
+11.5 tecla Space
 12.0 tecla h
 
 # busca original, tabela de dispersao e folhas + threads
 12.5 tecla 1
 18.0 tecla 2
 23.0 tecla 3
+23.0 tecla Home
 
-# sentido inverso e velocidade
+# sentido inverso, a partir do fim, e velocidade
+25.0 tecla End
 25.0 tecla R
 28.0 tecla Up
 30.0 tecla Down
@@ -28,6 +33,7 @@
 40.5 tecla F
 42.0 tecla F
 45.0 tecla F
+45.0 tecla Home
 48.0 tecla F
 
 # so o video

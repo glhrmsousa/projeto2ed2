@@ -116,15 +116,15 @@ static double intervalo(const App *a)
     return abs(passo(a)) / (FPS_VIDEO * VELOCIDADES[a->velocidade]);
 }
 
-static int circular(const App *a, int quadro)
+/* O video termina no ultimo quadro ou, no sentido inverso, no primeiro. */
+static int quadro_final(const App *a)
 {
-    int t = a->fonte.total_quadros;
-    return (quadro % t + t) % t;
+    return a->inverso ? 0 : a->fonte.total_quadros - 1;
 }
 
 static void ir_para(App *a, int quadro)
 {
-    a->alvo = circular(a, quadro);
+    a->alvo = SDL_clamp(quadro, 0, a->fonte.total_quadros - 1);
     a->falhou = false;
     fonte_posicionar(&a->fonte, a->alvo, passo(a));
 }
@@ -182,8 +182,12 @@ static void avancar_video(App *a)
 {
     double t = agora();
     if (!a->pausado && t >= a->proximo
-        && (a->mostrado == a->alvo || a->falhou))
-        ir_para(a, a->alvo + passo(a));
+        && (a->mostrado == a->alvo || a->falhou)) {
+        if (a->alvo == quadro_final(a))
+            a->pausado = true;
+        else
+            ir_para(a, a->alvo + passo(a));
+    }
 
     if (a->mostrado != a->alvo && !a->falhou) {
         const uint8_t *d = fonte_obter(&a->fonte, a->alvo, false, &a->falhou);
@@ -646,6 +650,8 @@ static void tecla(App *a, SDL_Keycode k)
         break;
     case SDLK_SPACE:
         a->pausado = !a->pausado;
+        if (!a->pausado && a->alvo == quadro_final(a)) /* recomeca */
+            ir_para(a, a->inverso ? a->fonte.total_quadros - 1 : 0);
         zerar_fps(a);
         break;
     case SDLK_LEFT:
